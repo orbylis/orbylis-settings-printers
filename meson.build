@@ -1,5 +1,5 @@
 project(
-    'com.oculusdesktop.settings.printers',
+    'org.orbylis.settings.printers',
     'vala', 'c',
     version: '27.0'
 )

@@ -19,7 +19,7 @@ namespace Printers {
             var settings = new Gee.TreeMap<string, string?> (null, null);
             settings.set ("printer", null);
             Object (category: Category.HARDWARE,
-                    code_name: "com.oculusdesktop.settings.printers",
+                    code_name: "org.orbylis.settings.printers",
                     display_name: _("Printers"),
                     description: _("Configure printers, manage print queues, and view ink levels"),
                     icon: "printer",
@@ -66,9 +66,9 @@ namespace Printers {
                     shrink_end_child = false
                 };
 
-                var sss = SettingsSchemaSource.get_default ().lookup ("io.elementary.settings", true);
+                var sss = SettingsSchemaSource.get_default ().lookup ("org.orbylis.settings", true);
                 if (sss != null && sss.has_key ("sidebar-position")) {
-                    var settings = new Settings ("io.elementary.settings");
+                    var settings = new Settings ("org.orbylis.settings");
                     settings.bind ("sidebar-position", main_paned, "position", DEFAULT);
                 }
 

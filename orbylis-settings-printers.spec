@@ -1,10 +1,10 @@
 
-Name:           oculus-settings-printers
+Name:           orbylis-settings-printers
 Version:        27.0
 Release:        %autorelease -b 7
 Summary:        Printer settings page
 License:        GPL-3.0-or-later AND LGPL-3.0-or-later
-URL:            https://github.com/oculus-desktop/oculus-settings-printers
+URL:            https://github.com/orbylis/orbylis-settings-printers
 # This spec lives in the source repository; the archive is "git archive" of the released commit
 Source0:        %{name}-%{version}.tar.gz
 
@@ -37,7 +37,7 @@ The page of System Settings for adding printers and managing what they print.
 
 It originated at elementary OS
 (https://github.com/elementary/settings-printers) and is now maintained by
-Oculus Desktop.
+Orbylis Desktop.
 
 %prep
 %autosetup
@@ -48,7 +48,7 @@ Oculus Desktop.
 
 %install
 %meson_install
-%find_lang com.oculusdesktop.settings.printers
+%find_lang org.orbylis.settings.printers
 
 %check
 # as the repositories' CI runs them: a virtual X display, no accessibility bus, software rendering
@@ -56,10 +56,10 @@ export LANG=C.UTF-8 NO_AT_BRIDGE=1 GTK_A11Y=none GSK_RENDERER=cairo GSETTINGS_BA
 export XDG_RUNTIME_DIR="$(mktemp -d)"
 xvfb-run -a -s '-screen 0 1280x800x24' dbus-run-session -- meson test -C %{_vpath_builddir} --print-errorlogs --timeout-multiplier 3
 
-%files -f com.oculusdesktop.settings.printers.lang
+%files -f org.orbylis.settings.printers.lang
 %license COPYING
 %{_libdir}/switchboard-3/
-%{_metainfodir}/com.oculusdesktop.settings.printers.metainfo.xml
+%{_metainfodir}/org.orbylis.settings.printers.metainfo.xml
 
 %changelog
 %autochangelog
