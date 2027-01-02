@@ -22,10 +22,6 @@ public class Printers.PrinterList : Gtk.Box {
     }
 
     construct {
-        var headerbar = new Adw.HeaderBar () {
-            show_end_title_buttons = false,
-            show_title = false
-        };
 
         list_box = new Gtk.ListBox ();
 
@@ -53,7 +49,6 @@ public class Printers.PrinterList : Gtk.Box {
             top_bar_style = FLAT,
             bottom_bar_style = RAISED
         };
-        toolbarview.add_top_bar (headerbar);
         toolbarview.add_bottom_bar (actionbar);
 
         append (toolbarview);

@@ -25,6 +25,8 @@ BuildRequires:  pkgconfig(marble-core-1)
 BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(libadwaita-1)
 BuildRequires:  pkgconfig(orbylissettings)
+# It draws the page's header bar, with the back and window buttons
+Requires:       orbylis-settings-libs%{?_isa} >= 27.0-15
 BuildRequires:  cups-devel
 Requires:       cups
 Requires:       cups-pk-helper
